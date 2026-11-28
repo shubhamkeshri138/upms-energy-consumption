@@ -1,0 +1,48 @@
+Test instance data
+
+The instances are provided in .npz, .xlsx and .txt formats. Each .npz
+or .txt file contains one instance, while each Excel workbook contains
+all instances of a given size in separate worksheets. For example,
+Inst_M10_N50_Id1.txt corresponds to sheet K1_R1_I1_Id1 in
+Inst_M10_N50.xlsx.
+
+The notation follows that of the manuscript. Here, m is the number of
+machines, n is the number of jobs, and K is the number of speed modes
+available on each machine.
+
+The data in each text file are given in the following order:
+
+Label               Rows x columns    Description
+-----------------------------------------------------------------------
+Unique_id           1 x 1             Instance identifier
+m n K               1 x 3             Number of machines, jobs and speeds
+data_r_j           1 x n             Release dates (r_j)
+data_s_ij          m x n             Setup times (s_ij)
+data_p_ijk         (m*n) x K         Processing times (p_ijk)
+data_b_ijk         (m*n) x K         Eligibility parameters (b_ijk)
+data_eta_ijk       (m*n) x K         Processing power (eta_ijk)
+data_eta_idle      1 x m             Idle power (eta_i^I)
+data_eta_stp_i     1 x m             Setup power (eta_i^S)
+-----------------------------------------------------------------------
+
+Each data block starts with its label on a separate line. Values are
+separated by spaces, and blank lines separate the blocks. Release dates,
+setup times, processing times and eligibility parameters are integers;
+power values are real numbers. For b_ijk, 1 denotes eligibility and 0
+denotes ineligibility.
+
+In the setup-time matrix, row i corresponds to machine i and column j
+to job j. In each of the p_ijk, b_ijk and eta_ijk blocks, the first n
+rows correspond to machine 1, the next n rows to machine 2, and so on.
+Within each group of n rows, the jobs are listed in increasing index
+order. Column k corresponds to speed mode k. Thus, the value for
+machine i, job j and speed mode k is in row (i-1)*n+j and column k of
+the corresponding block (using indices starting from 1).
+
+The release dates are listed in job order, and the idle and setup
+power values are listed in machine order. The K component of Unique_id
+indicates the speed configuration; and not the number of speed modes. 
+The number of speed modes is given in the m n K block.
+
+The text files retain the numerical values of the original NPZ files.
+The makespan bound is not stored in these files; it is provided in a separate excel file.
